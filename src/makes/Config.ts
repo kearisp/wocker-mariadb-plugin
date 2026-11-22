@@ -13,7 +13,7 @@ export type ConfigProps = Omit<PickProperties<Config>, "services"> & {
     services?: ServiceProps[];
 };
 
-export class Config extends PluginConfig{
+export class Config extends PluginConfig {
     public default?: string;
     public admin: AdminConfig;
     public services: Service[];

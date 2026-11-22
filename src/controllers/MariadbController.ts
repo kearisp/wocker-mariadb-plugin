@@ -7,7 +7,6 @@ import {
     Param
 } from "@wocker/core";
 import {
-    AppConfigService,
     DockerService
 } from "@wocker/core";
 import {ServiceStorageType} from "../makes/Service";
@@ -18,7 +17,6 @@ import {MariadbService} from "../services/MariadbService";
 @Description("MariaDB commands")
 export class MariadbController {
     public constructor(
-        protected readonly appConfigService: AppConfigService,
         protected readonly dockerService: DockerService,
         protected readonly mariadbService: MariadbService
     ) {}
