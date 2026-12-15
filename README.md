@@ -2,6 +2,18 @@
 
 ###### Docker workspace for web projects
 
+> ⚠️ **This plugin is deprecated.** It is replaced by the [db plugin](https://www.npmjs.com/package/@wocker/db-plugin) (provider `mariadb`). It still works, but it gets no new features or fixes.
+>
+> To migrate your MariaDB services:
+>
+> ```shell
+> ws plugin:install db
+> ws db:migrate --provider mariadb
+> ws plugin:remove mariadb
+> ```
+>
+> The migration copies only the configs: the containers and the data stay where they are and are shared with the db plugin. After it, don't run `ws mariadb:destroy` — it removes the data the migrated instance uses.
+
 ## Installation
 
 **Note:** It is recommended to install Wocker globally to ensure accessibility from any directory in your terminal.
