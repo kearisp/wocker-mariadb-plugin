@@ -28,8 +28,8 @@
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "dependencies": {
-        "@wocker/core": "^1.0.24",
-        "@wocker/helpers": "^1.0.0",
+        "@wocker/core": "^1.2.0",
+        "@wocker/helpers": "^1.2.0",
         "@wocker/prompts": "^1.0.0",
         "cli-table3": "^0.6.5",
         "date-fns": "^4.1.0"

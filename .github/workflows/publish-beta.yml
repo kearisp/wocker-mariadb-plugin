@@ -7,7 +7,7 @@ on:
           - reopened
           - synchronize
         paths:
-          - src
+          - src/**
           - package.json
           - tsconfig.json
     pull_request_review:
@@ -16,7 +16,7 @@ on:
 
 jobs:
     publish-beta:
-        name: Publish beta
+        name: Publish prerelease
         runs-on: ubuntu-latest
         environment: publish
         permissions:
@@ -32,10 +32,14 @@ jobs:
                 node-version: 24
                 registry-url: 'https://registry.npmjs.org'
 
-          - name: Setup beta version
-            uses: kearisp/npm-version-action@v0.0.3
+          - name: Resolve prerelease tag
+            id: prerelease
+            uses: kearisp/wocker-area/.github/actions/prerelease-tag@master
+
+          - name: Setup ${{ steps.prerelease.outputs.tag }} version
+            uses: kearisp/npm-version-action@v0.0.4
             with:
-                tag: beta
+                tag: ${{ steps.prerelease.outputs.tag }}
 
           - name: Cache dependencies
             uses: actions/cache@v6
@@ -49,9 +53,9 @@ jobs:
             shell: bash
             run: npm install
 
-          - name: Publish beta to NPM
+          - name: Publish ${{ steps.prerelease.outputs.tag }} to NPM
             if: ${{ github.repository_owner == 'kearisp' }}
             shell: bash
             env:
                 NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
-            run: npm publish --provenance --tag beta
+            run: npm publish --provenance --tag ${{ steps.prerelease.outputs.tag }}

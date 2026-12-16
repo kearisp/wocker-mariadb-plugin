@@ -13,6 +13,8 @@
 > ```
 >
 > The migration copies only the configs: the containers and the data stay where they are and are shared with the db plugin. After it, don't run `ws mariadb:destroy` — it removes the data the migrated instance uses.
+>
+> If you don't need the db plugin, run `ws mariadb:destroy <name>` for each MariaDB service before `ws plugin:remove mariadb`: removing the plugin leaves the containers and the data in place.
 
 ## Installation
 

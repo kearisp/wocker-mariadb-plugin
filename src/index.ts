@@ -1,7 +1,6 @@
 import {Plugin, PluginConfigService} from "@wocker/core";
 import {MariadbController} from "./controllers/MariadbController";
 import {MariadbService} from "./services/MariadbService";
-import {DumpService} from "./services/DumpService";
 
 
 @Plugin({
@@ -11,8 +10,7 @@ import {DumpService} from "./services/DumpService";
     ],
     providers: [
         PluginConfigService,
-        MariadbService,
-        DumpService
+        MariadbService
     ]
 })
 export default class MariadbPlugin {}

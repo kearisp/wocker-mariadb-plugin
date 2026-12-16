@@ -4,9 +4,7 @@ import {
     Description,
     Completion,
     Option,
-    Param
-} from "@wocker/core";
-import {
+    Param,
     DockerService
 } from "@wocker/core";
 import {ServiceStorageType} from "../makes/Service";
