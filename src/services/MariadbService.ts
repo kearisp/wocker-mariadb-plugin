@@ -1,4 +1,11 @@
-import {AppConfigService, DockerService, FileSystem, Injectable, PluginConfigService, ProxyService} from "@wocker/core";
+import {
+    AppService,
+    DockerService,
+    Injectable,
+    PluginConfigService,
+    ProxyService
+} from "@wocker/core";
+import {FileSystem} from "@wocker/helpers";
 import {promptInput, promptConfirm, promptSelect} from "@wocker/prompts";
 import * as Path from "path";
 import CliTable from "cli-table3";
@@ -12,7 +19,7 @@ export class MariadbService {
     protected _config?: Config;
 
     public constructor(
-        protected readonly appConfigService: AppConfigService,
+        protected readonly appService: AppService,
         protected readonly pluginConfigService: PluginConfigService,
         protected readonly dockerService: DockerService,
         protected readonly proxyService: ProxyService
@@ -31,7 +38,7 @@ export class MariadbService {
     }
 
     public get dbFs(): FileSystem {
-        return new FileSystem(this.appConfigService.fs.path("db/mariadb"));
+        return new FileSystem(this.appService.fs.path("db/mariadb"));
     }
 
     public get dataFs(): FileSystem {
